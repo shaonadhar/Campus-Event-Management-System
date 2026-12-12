@@ -1,0 +1,55 @@
+
+.details-container {
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.details-card {
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.details-card h1 {
+  color: #1e3a8a;
+  margin-bottom: 25px;
+}
+
+.details-card p {
+  margin-bottom: 18px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.details-card h3 {
+  margin: 25px 0 15px;
+}
+
+.details-register-btn,
+.back-btn {
+  display: inline-block;
+  margin: 15px 10px 0 0;
+  padding: 12px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.details-register-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.back-btn {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.not-found {
+  text-align: center;
+  margin-top: 60px;
+}

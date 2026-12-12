@@ -1,0 +1,47 @@
+
+.my-registrations {
+  padding: 50px 7%;
+  text-align: center;
+}
+
+.my-registrations h1 {
+  color: #1e3a8a;
+  margin-bottom: 12px;
+}
+
+.my-registrations > p {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.empty-message,
+.my-registration-card {
+  background: white;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 550px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.my-registration-card {
+  text-align: left;
+}
+
+.my-registration-card h2 {
+  color: #2563eb;
+  margin-bottom: 18px;
+}
+
+.my-registration-card p {
+  margin-bottom: 12px;
+}
+
+.my-registration-card button {
+  padding: 10px 15px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
