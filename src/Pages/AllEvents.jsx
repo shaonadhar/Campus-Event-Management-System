@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./AllEvents.css";
 
@@ -49,35 +49,102 @@ const events = [
 ];
 
 function AllEvents() {
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+
+  const filteredEvents = events.filter((event) => {
+    const matchesSearch = event.title
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesCategory =
+      category === "All" || event.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
   return (
     <div className="events-container">
+
       <h1>Upcoming Campus Events</h1>
+
       <p className="events-subtitle">
         Discover and participate in exciting college activities.
       </p>
 
+      {/* Search and Filter */}
+      <div className="event-filters">
+
+        <input
+          type="text"
+          placeholder="Search events..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="search-input"
+        />
+
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className="category-filter"
+        >
+          <option value="All">All Categories</option>
+          <option value="Technology">Technology</option>
+          <option value="Cultural">Cultural</option>
+          <option value="Sports">Sports</option>
+          <option value="Technical">Technical</option>
+          <option value="Creative">Creative</option>
+          <option value="Seminar">Seminar</option>
+        </select>
+
+      </div>
+
+      {/* Event Cards */}
       <div className="events-grid">
-        {events.map((event) => (
-          <div className="event-card" key={event.id}>
-            <span className="event-category">{event.category}</span>
 
-            <h2>{event.title}</h2>
+        {filteredEvents.length > 0 ? (
+          filteredEvents.map((event) => (
 
-            <p><strong>Date:</strong> {event.date}</p>
+            <div className="event-card" key={event.id}>
 
-            <p>{event.description}</p>
+              <span className="event-category">
+                {event.category}
+              </span>
 
-            <div className="event-buttons">
-              <Link to={`/events/${event.id}`} className="details-btn">
-                View Details
-              </Link>
+              <h2>{event.title}</h2>
 
-              <Link to="/register" className="register-btn">
-                Register
-              </Link>
+              <p>
+                <strong>Date:</strong> {event.date}
+              </p>
+
+              <p>{event.description}</p>
+
+              <div className="event-buttons">
+
+                <Link
+                  to={`/events/${event.id}`}
+                  className="details-btn"
+                >
+                  View Details
+                </Link>
+
+                <Link
+                  to="/register"
+                  className="register-btn"
+                >
+                  Register
+                </Link>
+
+              </div>
             </div>
-          </div>
-        ))}
+
+          ))
+        ) : (
+          <p className="no-events">
+            No events found!
+          </p>
+        )}
+
       </div>
     </div>
   );
